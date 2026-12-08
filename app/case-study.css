@@ -47,7 +47,9 @@
 .cs-products h3{font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:0 0 12px}
 
 .cs-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0;padding:0 0 16px}
-.cs-products > div{padding:20px;border:1px solid var(--fig-line);border-radius:6px}
+.cs-products > div{padding:24px;border:1px solid var(--fig-line);border-radius:6px}
+/* product card icon: Phosphor duotone in a soft blue chip */
+.cs-prod-ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:12px;font-size:26px;background:rgba(13,153,255,.1);color:var(--fig-blue)}
 .cs-products p{margin:0;color:#7E7E7E}
 
 .cs-stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px;margin:0}
@@ -71,17 +73,26 @@
 /* before/after diagram (Opportunity): two rows of step cards joined by arrows. Before = grey, dashed links (manual,
    team-driven); After = blue outline and solid blue links (creator-driven). Text stays --fig-text for AA contrast. */
 .cs-ba{display:grid;gap:16px;margin:32px 0}
-.cs-ba-row{margin:0;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding:24px;border-radius:8px;background:var(--fig-canvas)}
+.cs-ba-row{margin:0;display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:24px;border-radius:8px;background:var(--fig-canvas)}
 .cs-ba-row.is-after{background:var(--fig-frame);outline:1.5px solid var(--fig-blue)}
-.cs-ba-row figcaption{display:grid;gap:6px}
+/* label sits above its flowchart: Before/After tag and "Driven by …" on one line */
+.cs-ba-row figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .cs-ba-tag{justify-self:start;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:var(--label-tracking);padding:4px 8px;border-radius:3px;background:var(--fig-line);color:var(--fig-text)}
 .is-after .cs-ba-tag{background:var(--fig-blue);color:var(--fig-on-blue)}
-.cs-ba-who{font-size:13px;color:var(--fig-muted)}
+.cs-ba-who{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--fig-muted)}
+.cs-ba-who svg{font-size:16px}
 .cs-ba-row ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.cs-ba-row li{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;font-size:15px;line-height:1.35;
-  background:var(--fig-frame);border:1px solid var(--fig-line);border-radius:6px}
+.cs-ba-row li{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:16px;font-size:15px;line-height:1.35;
+  background:var(--fig-frame);border:1px solid var(--fig-line);border-radius:8px}
+/* top of each step card: Phosphor icon in a chip on the left, small step number on the right */
+.cs-ba-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+.cs-ba-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font-size:22px;background:var(--fig-canvas);color:var(--fig-muted)}
+.is-after .cs-ba-ico{background:rgba(13,153,255,.1);color:var(--fig-blue)}
+.cs-ba-txt{display:grid;gap:6px}
+.cs-ba-txt strong{font-weight:500}
+.cs-ba-sub{font-size:13.5px;line-height:1.45;color:#7E7E7E}
 .is-after li{border-color:var(--fig-blue)}
-.cs-ba-num{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:500;background:var(--fig-line);color:var(--fig-text)}
+.cs-ba-num{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:500;background:var(--fig-line);color:var(--fig-text)}
 .is-after .cs-ba-num{background:var(--fig-blue);color:var(--fig-on-blue)}
 /* connector arrow between steps: a line with an arrowhead, in the 40px gap */
 .cs-ba-row li + li::before{content:"";position:absolute;right:calc(100% + 8px);top:50%;width:24px;border-top:1.5px dashed var(--fig-muted)}
@@ -89,6 +100,170 @@
   border-top:1.5px solid var(--fig-muted);border-right:1.5px solid var(--fig-muted);margin-top:.75px}
 .is-after li + li::before{border-top-style:solid;border-top-color:var(--fig-blue)}
 .is-after li + li::after{border-color:var(--fig-blue)}
+
+/* real app screens in a phone mockup on a soft panel. The image fills the screen with object-fit:cover (so it's
+   scaled to the screen's width) and the animation moves object-position from top to bottom: an exact scroll */
+.cs-shots{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:clamp(16px,3vw,48px);margin:28px 0;
+  padding:clamp(20px,3vw,40px);background:var(--cs-bg-landscape);border-radius:8px}
+.cs-shots figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cs-shots figcaption{font-size:12px;color:#7E7E7E}
+/* before/after verdict and trade-offs (e.g. the Paid Collabs listing) */
+.cs-shots .cs-shot-title{margin:-8px 0 0;font-size:15px;font-weight:600;color:#1a1a1a;text-align:center}
+/* the frame image carries shadow room above and below the phone; pull the title and points in close */
+.cs-shots figure:has(.cs-shot-points) .cs-phone{margin:-8% 0 -22%}
+.cs-shot-points{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:#3d3d3d}
+.cs-shot-points li{display:flex;align-items:flex-start;gap:8px}
+.cs-shot-points svg{flex:none;margin-top:1px;color:#8a8a8a}
+.cs-shot-points .is-ok svg{color:#1f8a4c}
+@media (max-width:640px){ /* side by side is too cramped on phones: stack initial over revised */
+  .cs-shots:has(.cs-shot-points){grid-template-columns:1fr;row-gap:40px}
+  .cs-shots figure:has(.cs-shot-points) .cs-phone{width:240px;margin:-19px 0 -53px}
+}
+/* device: iphone-frame.png (902×1601, transparent screen + soft shadow) on top; the screen sits underneath at the
+   frame's measured screen rect (percentages of the image) with its rounded corners */
+.cs-phone{position:relative;width:min(100%,400px);aspect-ratio:902/1601}
+.cs-phone-frame{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.cs-phone-screen{position:absolute;left:19.04%;top:7.08%;width:62.32%;height:76.72%;overflow:hidden;border-radius:11.1% / 5.08%;background:#fff;display:flex;flex-direction:column}
+.cs-phone-scroll{position:relative;flex:1;min-height:0;overflow:hidden}
+.cs-phone-bar{display:block;flex:none;width:100%;height:auto;position:relative;z-index:1} /* fixed status bar / tab bar */
+.cs-phone-scroll img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:cs-scroll 14s cubic-bezier(.45,0,.55,1) infinite}
+.cs-shots:hover .cs-phone-scroll img{animation-play-state:paused} /* hover to pause and read */
+@keyframes cs-scroll{0%,12%{object-position:50% 0}50%,62%{object-position:50% 100%}100%{object-position:50% 0}}
+@media (prefers-reduced-motion:reduce){.cs-phone-scroll img{animation:none}}
+/* in the two-column core flows the phone sits in the panel where the 4:5 placeholder was */
+.cs-split-media .cs-shots{margin:0;background:var(--cs-bg-portrait);aspect-ratio:4/5;padding:0;overflow:clip; /* clip, not hidden: a jump-to-element can never scroll the phone off-centre */display:grid;place-items:center}
+/* core flows: every creative box is the same 4:5 shape (like the placeholders); the phone fits the box's height */
+.cs-split-media .cs-shots figure{height:100%;min-height:0;justify-content:center;align-items:center}
+/* the frame image has more shadow below the phone than above (5.5% vs 14% of its height), so it's nudged down 4.2%
+   to put the phone body itself in the centre; it's a little larger than the box, which clips only the soft shadow */
+.cs-split-media .cs-phone{flex:none;height:108%;width:auto;max-width:none;transform:translateY(4.35%)}
+/* single-phone panels: a smaller phone, and negative margins trim the frame's transparent shadow (more below than
+   above) out of the layout, like the callout phones; the panel hugs the phone body and it sits in the centre */
+:not(.cs-split-media) > .cs-shots > figure:only-of-type:not(.has-notes) .cs-phone{--pw:min(100%,320px);width:var(--pw);
+  margin:calc(var(--pw) * -0.098) 0 calc(var(--pw) * -0.251)}
+/* creative backgrounds (Nupur 2026-11-28): soft yellow landscape for wide panels, portrait for the two-column
+   creatives; placeholders get the same so the page previews its final look */
+.cs-root{--cs-bg-landscape:var(--fig-canvas) url(/work/campaign-management/bg-landscape.webp) center/cover no-repeat;
+  --cs-bg-portrait:var(--fig-canvas) url(/work/campaign-management/bg-portrait.webp) center/cover no-repeat}
+.cs-ph.cs-ph-wide{background:var(--cs-bg-landscape)}
+.cs-split-media .cs-ph{background:var(--cs-bg-portrait)}
+
+/* annotated phone (notes): the screen stays still so callouts line up. Each note is a row anchored at the target
+   point (--px, --py, % of the phone box): numbered dot on the screen, dotted leader line, label card outside the phone.
+   The phone frame image has ~19% empty margin each side, so cards sit in that margin and beyond. */
+.cs-shots figure.has-notes .cs-phone-scroll img{animation:none}
+/* annotated panel: a size container, so callouts can switch to a list when the panel is too narrow for them */
+.cs-shots:has(.has-notes){container-type:inline-size;overflow:visible;padding:72px 20px;--pw:min(100%,400px);column-gap:0}
+.cs-shots:has(.has-notes)[style*="--n: 2"],.cs-shots:has(.has-notes)[style*="--n:2"]{--pw:min(100%,340px)}
+/* a single phone with callouts keeps the compact size of the plain single-phone panels, with a wider card */
+.cs-shots:has(.has-notes)[style*="--n: 1"],.cs-shots:has(.has-notes)[style*="--n:1"]{--pw:min(100%,320px);padding:40px 20px}
+.cs-shots[style*="--n:1"] .cs-note-card{width:210px}
+/* trim the frame image's empty margins (9.8% of its width above the phone body, 25.1% below, mostly faded shadow)
+   so the panel is shorter and the phone body sits in its vertical centre */
+.has-notes .cs-phone{width:var(--pw);margin:calc(var(--pw) * -0.098) 0 calc(var(--pw) * -0.251)}
+/* two phones: each hugs the middle so its callouts have the outer side to themselves */
+.cs-shots figure.notes-left{align-items:flex-end}
+.cs-shots figure.notes-right{align-items:flex-start}
+.cs-shots figure.has-notes figcaption{width:var(--pw);text-align:center}
+.cs-note{position:absolute;z-index:3;top:var(--py);display:flex;align-items:center;transform:translateY(-50%);pointer-events:none}
+/* widths reach from the target point to a shared column just outside the phone body (body spans ~14%–86% of the
+   box): every card on a side lines up, and the dotted line fills the gap */
+.cs-note.is-left{right:calc(100% - var(--px));width:calc(var(--px) - 14% + 186px);flex-direction:row-reverse}
+.cs-note.is-right{left:var(--px);width:calc(86% - var(--px) + 186px)}
+/* Figma Dev Mode look: a solid outline around the annotated area, a thin solid connector with a small dot where it
+   meets the outline, and a plain white note card. The number inside the dot only shows in the narrow (list) layout. */
+.cs-note-dot{flex:none;display:grid;place-items:center;width:7px;height:7px;margin:0 -3.5px;border-radius:50%;font-size:0;font-weight:600;
+  background:var(--fig-blue);color:var(--fig-on-blue);position:relative;z-index:1}
+.cs-note-line{flex:1;min-width:24px;border-top:1px solid var(--fig-blue)}
+.cs-note-card{flex:none;width:150px;display:grid;gap:4px;padding:10px 12px;border-radius:8px;background:var(--fig-frame);
+  border:1px solid var(--fig-line);box-shadow:0 1px 3px rgba(0,0,0,.06),0 6px 16px -8px rgba(0,0,0,.12);font-size:12px;line-height:1.4;color:#5C5C5C}
+.cs-note-card strong{font-size:13px;font-weight:600;color:var(--fig-text)}
+.cs-note-wrap{display:contents}
+.cs-flow-notes{position:absolute;inset:0;z-index:3;pointer-events:none} /* per-screen callouts in a tap-through */
+.cs-note-ring{position:absolute;z-index:3;border:1.5px solid var(--fig-blue);border-radius:4px;pointer-events:none}
+/* entrance, replayed on every visit (InView sets data-in in view, removes it once off screen): one callout after another — the dot pops, the
+   dotted line draws out from it, then the label fades in; the Earn tab ring fades in with its callout */
+.cs-shots:has(.has-notes) .cs-note-dot{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1) calc(.25s + var(--i) * .55s)}
+.cs-shots:has(.has-notes) .cs-note-line{transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(.45s + var(--i) * .55s)}
+.cs-note.is-left .cs-note-line{transform-origin:right center}
+.cs-note.is-right .cs-note-line{transform-origin:left center}
+.cs-shots:has(.has-notes) .cs-note-card,.cs-shots:has(.has-notes) .cs-note-ring{opacity:0;transition:opacity .4s ease calc(.75s + var(--i) * .55s),transform .4s ease calc(.75s + var(--i) * .55s)}
+.cs-note.is-left .cs-note-card{transform:translateX(8px)}
+.cs-note.is-right .cs-note-card{transform:translateX(-8px)}
+.cs-shots[data-in] .cs-note-dot{transform:scale(1)}
+.cs-shots[data-in] .cs-note-line{transform:scaleX(1)}
+.cs-shots[data-in] .cs-note-card,.cs-shots[data-in] .cs-note-ring{opacity:1;transform:none}
+.cs-shots:has(.has-notes) .cs-notes-list li{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.cs-shots[data-in] .cs-notes-list li{opacity:1;transform:none}
+.cs-shots[data-in] .cs-notes-list li:nth-child(2){transition-delay:.15s}
+.cs-shots[data-in] .cs-notes-list li:nth-child(3){transition-delay:.3s}
+.cs-shots:has(.has-notes):not([data-in]) :is(.cs-note-dot,.cs-note-line,.cs-note-card,.cs-note-ring,.cs-notes-list li){transition:none}
+@media (prefers-reduced-motion:reduce){
+  .cs-shots:has(.has-notes) :is(.cs-note-dot,.cs-note-line,.cs-note-card,.cs-note-ring,.cs-notes-list li){transition:none;transform:none;opacity:1}
+}
+
+/* not enough room beside the phones (narrow panel or phone screen): the labels become a numbered list under each
+   phone; the dots stay on the screen */
+.cs-notes-list{display:none}
+@container (max-width:960px){
+  .cs-note{width:auto}
+  .cs-note-line,.cs-note-card{display:none}
+  .cs-note-dot{width:20px;height:20px;margin:0 -10px;font-size:11px}
+  .cs-notes-list{display:grid;gap:14px;margin:8px 0 0;padding:0 4px;list-style:none;counter-reset:note;width:100%;text-align:left}
+  .cs-notes-list li{counter-increment:note;display:grid;grid-template-columns:22px 1fr;column-gap:10px;row-gap:2px;font-size:13px;line-height:1.45;color:#5C5C5C}
+  .cs-notes-list li::before{content:counter(note);grid-row:span 2;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;background:var(--fig-blue);color:var(--fig-on-blue)}
+  .cs-notes-list strong{font-size:14px;font-weight:500;color:var(--fig-text)}
+}
+
+/* a single phone with callouts is narrow enough to keep its side cards in the text column (down to 600px): the phone
+   stays centred and the cards sit beside it, instead of switching to the numbered list */
+.cs-shots[style*="--n:1"] figure.has-notes{align-items:center}
+@container (min-width:600px){
+  .cs-shots[style*="--n:1"] .cs-note.is-right{width:calc(86% - var(--px) + 246px)}
+  .cs-shots[style*="--n:1"] .cs-note.is-left{width:calc(var(--px) - 14% + 246px)}
+  .cs-shots[style*="--n:1"] .cs-note-line{display:block}
+  .cs-shots[style*="--n:1"] .cs-note-card{display:grid}
+  .cs-shots[style*="--n:1"] .cs-note-dot{width:7px;height:7px;margin:0 -3.5px;font-size:0}
+  .cs-shots[style*="--n:1"] .cs-notes-list{display:none}
+}
+
+/* guided scroll (tour): content + boxes move together; scroll stays at the top for the first three boxes, glides down
+   to reveal the last one, then back. Each box shows for its 3s slot of the 12s loop. */
+.cs-tour{position:relative;animation:cs-tour-scroll 12s cubic-bezier(.45,0,.55,1) infinite}
+.cs-phone-scroll .cs-tour img{position:static;display:block;width:100%;height:auto;object-fit:fill;animation:none}
+@keyframes cs-tour-scroll{0%,64%{transform:translateY(0)}70%,94%{transform:translateY(var(--tour-max))}100%{transform:translateY(0)}}
+.cs-tour-box{position:absolute;border:1.5px solid var(--fig-blue);border-radius:4px;opacity:0;
+  animation:cs-tour-hl 12s ease infinite;animation-delay:calc(var(--i) * 3s)}
+@keyframes cs-tour-hl{0%{opacity:0;transform:scale(1.02)}3%,21%{opacity:1;transform:none}24%,100%{opacity:0;transform:none}}
+/* the last box waits for the scroll to arrive (its slot starts at 75%, the scroll lands at 70%) */
+.cs-tour-tag{position:absolute;left:-1.5px;bottom:100%;margin-bottom:3px;white-space:nowrap;font-size:9px;font-weight:500;line-height:1;
+  padding:3px 5px;border-radius:3px;background:var(--fig-blue);color:var(--fig-on-blue)}
+/* a box near the top of the content puts its tag inside, so the fixed status bar doesn't hide it */
+.cs-tour-box:first-of-type .cs-tour-tag{bottom:auto;top:3px;left:3px;margin:0}
+.cs-tour,.cs-tour-box{animation-play-state:running}
+.cs-shots:hover .cs-tour,.cs-shots:hover .cs-tour-box{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cs-tour,.cs-tour-box{animation:none}.cs-tour-box{opacity:0}}
+
+/* tap-through (flow): screens stacked in the phone; timing lives in keyframes generated per flow (FlowScreens). A
+   screen can have a fixed status bar (top) and a body that scrolls (object-position) like the other mockups. */
+.cs-flow-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;opacity:0}
+.cs-flow-screen:first-child{opacity:1}
+.cs-flow-body{position:relative;flex:1;min-height:0;overflow:hidden}
+.cs-flow-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* touch ripple: a see-through grey dot with a white rim, and one ring spreading out from it */
+.cs-flow-tap{position:absolute;z-index:4;left:var(--px);top:var(--py);width:9%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:rgba(40,40,46,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);opacity:0;pointer-events:none}
+.cs-flow-tap::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(40,40,46,.35);opacity:0;animation:var(--ring)}
+.cs-shots:hover :is(.cs-flow-screen,.cs-flow-body img,.cs-flow-tap),.cs-shots:hover .cs-flow-tap::after{animation-play-state:paused!important}
+/* a tap-through inside a callout panel waits on its first screen until the panel scrolls into view, then plays from
+   the start (dropping the animation while off screen resets it; it restarts when InView sets data-in) */
+.cs-shots:has(.has-notes):not([data-in]) :is(.cs-flow-screen,.cs-flow-body img,.cs-flow-tap,.cs-flow-notes),
+.cs-shots:has(.has-notes):not([data-in]) .cs-flow-tap::after{animation:none!important}
+.cs-shots:has(.has-notes):not([data-in]) .cs-flow-notes ~ .cs-flow-notes{opacity:0} /* only the first screen's callouts */
+@media (prefers-reduced-motion:reduce){
+  :is(.cs-flow-screen,.cs-flow-body img,.cs-flow-tap),.cs-flow-tap::after{animation:none!important}
+  .cs-flow-screen:not(:first-child),.cs-flow-tap{opacity:0}
+}
 
 /* placeholders: dashed boxes with their name (and the brief for the visual), until the real image/GIF exists */
 .cs-ph{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:16px;margin:28px 0;border:1.5px dashed var(--fig-grid);border-radius:6px;background:var(--fig-canvas);color:var(--fig-muted);font-size:13px}
