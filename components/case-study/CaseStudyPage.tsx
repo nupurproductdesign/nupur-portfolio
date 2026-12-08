@@ -17,6 +17,10 @@ import InView from "@/components/InView";
 
 // A case study page: the gallery's dot-grid canvas with one big Figma frame (80vw) that reads like a page.
 // Copy lives in lib/case-studies.ts (word for word from Nupur's doc). Images are dashed placeholders until they arrive.
+// live site (Vercel production): the domain opens straight onto case study 1 (see next.config.ts), so the links back
+// to the gallery are hidden. Previews and localhost keep them.
+const liveCaseOnly = process.env.VERCEL_ENV === "production";
+
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   const back = `/#work/${study.slug}`; // the gallery reopens on this case study's frame, without the intro
   const c = study.slug ? CASE_CONTENT[study.slug] : undefined;
@@ -24,12 +28,19 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <div className="cs-root">
       <header className="cs-crumb">
-        {/* "Nupur Gidhi" goes back to the room's doorway view, without the intro */}
-        <Link href="/#room">Nupur Gidhi</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={back}>Work</Link>
-        <span aria-hidden="true">/</span>
-        <span className="cs-here">{study.org}</span>
+        {liveCaseOnly ? (
+          // live site: this page is the whole site, so there's nowhere to go back to
+          <span className="cs-here">Nupur Gidhi</span>
+        ) : (
+          <>
+            {/* "Nupur Gidhi" goes back to the room's doorway view, without the intro */}
+            <Link href="/#room">Nupur Gidhi</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={back}>Work</Link>
+            <span aria-hidden="true">/</span>
+            <span className="cs-here">{study.org}</span>
+          </>
+        )}
       </header>
 
       <main className="cs-wrap">
@@ -99,9 +110,11 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         </article>
       </main>
 
-      <nav className="cs-bar" aria-label="Case study">
-        <Link href={back}>← Back to Work</Link>
-      </nav>
+      {!liveCaseOnly && (
+        <nav className="cs-bar" aria-label="Case study">
+          <Link href={back}>← Back to Work</Link>
+        </nav>
+      )}
     </div>
   );
 }
